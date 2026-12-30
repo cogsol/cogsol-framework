@@ -468,6 +468,8 @@ class TestStartprojectCookbook:
             assert result == 0
             assert (project_dir / "manage.py").exists()
             assert (project_dir / "settings.py").exists()
+            assert (project_dir / "CLAUDE.md").exists()
+            assert (project_dir / ".claude/skills/cogsol-tool-syntax/SKILL.md").exists()
 
     def test_name_required_without_list_flags(self):
         cmd = StartprojectCommand()

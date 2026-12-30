@@ -16,9 +16,27 @@ from cogsol.management.base import BaseCommand
 
 _REPO_PATTERN = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
 
+# Claude Code context copied into every new project: CLAUDE.md and claude/ -> .claude/
+PROJECT_TEMPLATE_DIR = Path(__file__).resolve().parents[2] / "project_template"
+
 
 def _is_valid_repo_slug(value: str) -> bool:
     return bool(_REPO_PATTERN.fullmatch(value))
+
+
+def _write_ai_context(target_dir: Path) -> None:
+    """Copy the Claude Code context files, keeping any the project already has."""
+    for source in PROJECT_TEMPLATE_DIR.rglob("*"):
+        if not source.is_file():
+            continue
+        relative = source.relative_to(PROJECT_TEMPLATE_DIR)
+        if relative.parts[0] == "claude":
+            relative = Path(".claude", *relative.parts[1:])
+        target_file = target_dir / relative
+        if target_file.exists():
+            continue
+        target_file.parent.mkdir(parents=True, exist_ok=True)
+        target_file.write_text(source.read_text(encoding="utf-8"), encoding="utf-8")
 
 
 MANAGE_PY = """\
@@ -402,6 +420,7 @@ class Command(BaseCommand):
                     "# COGSOL_AUTH_SECRET=your-secret\n",
                     encoding="utf-8",
                 )
+            _write_ai_context(target_dir)
 
             print(
                 f"Created CogSol project '{name}' from {repo}:{kind}/{entry_name} at {target_dir}"
@@ -441,6 +460,7 @@ class Command(BaseCommand):
             target_file = target_dir / relative_path
             target_file.parent.mkdir(parents=True, exist_ok=True)
             target_file.write_text(textwrap.dedent(content), encoding="utf-8")
+        _write_ai_context(target_dir)
 
         print(f"Created CogSol project '{name}' at {target_dir}")
         return 0

@@ -114,6 +114,8 @@ myproject/
 ├── manage.py                    # CLI entry point
 ├── settings.py                  # Project settings
 ├── .env                         # Environment variables
+├── CLAUDE.md                    # Context for coding agents
+├── .claude/skills/              # cogsol-tool-syntax skill
 ├── agents/                      # Agents application
 │   ├── __init__.py
 │   ├── tools.py                 # Shared tool definitions

@@ -86,6 +86,8 @@ cogsol-admin startproject <name> [directory]
 ├── settings.py             # Project configuration
 ├── README.md               # Project documentation
 ├── .env.example            # Environment template
+├── CLAUDE.md               # Context for coding agents
+├── .claude/skills/         # cogsol-tool-syntax skill
 ├── agents/                 # Agents application
 │   ├── __init__.py
 │   ├── tools.py            # Shared tool definitions

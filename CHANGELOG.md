@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- `startproject` adds a `CLAUDE.md` and a `.claude/skills/cogsol-tool-syntax` skill to new projects, so coding agents know how CogSol projects work and how tools run in the sandbox. Existing files are kept.
 - `BaseAgent.attachments`: agents can now declare which file types the chat accepts and which ones reach the model, through the `attachment` specs (`Pdf`, `Image`, `Word`, `Excel`, `Text`, `Markdown`, `Latex`, `Binary` and `Custom`). Each spec takes `accepted` and `send_to_model`, and `Pdf` takes `mode="image"|"text"`. Mapped to the Cognitive `attachment_config` field. Declaring `attachments = []` accepts no attachments.
 - `BaseAgent.reasoning_effort` and `BaseAgent.reasoning_summary` to configure reasoning beyond the on/off flag.
 - `BaseAgent.websearch_mode`, `BaseAgent.websearch_domains` and `BaseAgent.websearch_location` to configure web search beyond the on/off flag.
